@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --background-secondary: #edeef0;
+  --foreground: #333333;
+  --foreground-secondary: #525c69;
+  --primary: #2fc6f6;
+  --primary-hover: #25abd3;
+  --border: rgba(51, 51, 51, 0.12);
+  --shadow-soft: 0 3px 12px rgba(0, 0, 0, 0.06);
+  --shadow-interactive: 0 3px 4px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Open Sans", sans-serif;
+}
+
+body,
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-shell {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f8f9 100%);
+}
+
+::selection {
+  background: rgba(47, 198, 246, 0.2);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--foreground);
+    letter-spacing: 0;
+  }
+}
+
+@layer components {
+  .page-section {
+    @apply rounded-lg border border-black/5 bg-background p-5 shadow-soft sm:p-6;
+  }
+
+  .surface-muted {
+    @apply bg-background-secondary;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-normal text-primary;
+  }
+
+  .page-title {
+    @apply text-2xl font-semibold text-text-primary sm:text-3xl;
+  }
+
+  .page-copy {
+    @apply text-sm leading-6 text-text-secondary sm:text-base;
+  }
+}
